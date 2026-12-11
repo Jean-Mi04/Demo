@@ -180,7 +180,7 @@ function spawnGate(){
     st.gatesInRound = 0;
     // Wechsel-Linie, danach eine lange Pause ohne Wörter
     st.gates.push({ divider:true, x: st.nextGateX - 60, target, passed:false });
-    st.nextGateX += st.speed * 4;
+    st.nextGateX += st.speed * 7;
   }
   st.target = target; // Ziel für neu erzeugte Wortgruppen
   const n = mode === 'basis' ? 2 + (st.gateCount > 8 ? 1 : 0) : 3;
@@ -223,7 +223,7 @@ function update(dt){
   for (const g of st.gates){
     g.x -= dx;
     if (g.divider){
-      if (!g.passed && g.x < px){ g.passed = true; currentTarget = g.target; st.banner = 2.6; st.round++;
+      if (!g.passed && g.x < px){ g.passed = true; currentTarget = g.target; st.banner = 4; st.round++;
         beep(523,.12,'triangle'); setTimeout(()=>beep(784,.2,'triangle'),120); }
       continue;
     }
@@ -363,7 +363,7 @@ function drawHUD(){
   ctx.fillStyle = '#fff'; ctx.fillText(t.plural, 0, 1); ctx.restore();
   ctx.textAlign = 'right'; ctx.fillStyle = '#ffd54a'; ctx.font = `bold 24px ${FONT}`;
   ctx.fillText(`⭐ ${st.starsGot}`, W - 16, 27);
-  const nextDiv = st.gates.find(g => g.divider && !g.passed && g.x < W + 40);
+  const nextDiv = st.gates.find(g => g.divider && !g.passed && g.x < W + 700);
   if (nextDiv){
     const nt = TYPES[nextDiv.target];
     ctx.font = `bold 15px ${FONT}`; ctx.textAlign = 'center';
@@ -375,7 +375,7 @@ function drawHUD(){
   if (st.combo >= 2){ ctx.font = `14px ${FONT}`; ctx.fillStyle = '#cbd5e1'; ctx.fillText(`Serie: ${st.combo}`, W - 100, 27); }
 
   if (st.banner > 0){
-    ctx.save(); ctx.globalAlpha = Math.min(1, st.banner*1.5);
+    ctx.save(); ctx.globalAlpha = Math.min(1, st.banner*0.8);
     ctx.fillStyle = t.color; rr(W/2 - 190, H/2 - 50, 380, 100, 18); ctx.fill();
     ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.stroke();
     ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
