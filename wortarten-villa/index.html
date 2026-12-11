@@ -181,65 +181,63 @@ const HIDE_AFTER = 3;   // nach 3 richtigen Wörtern in Folge verschwindet die E
 
 const LANGS = {
   en:{ label:'🇬🇧 English',    voice:'en-GB' },
-  tr:{ label:'🇹🇷 Türkçe',     voice:'tr-TR' },
-  ar:{ label:'🇸🇦 العربية',     voice:'ar-SA', rtl:true },
-  uk:{ label:'🇺🇦 Українська', voice:'uk-UA' }
+  ru:{ label:'🇷🇺 Русский',    voice:'ru-RU' },
+  ar:{ label:'🇸🇦 العربية',     voice:'ar-SA', rtl:true }
 };
 
-// Jedes Wort: [Wort, Wortart, Englisch, Türkisch, Arabisch, Ukrainisch]  (Artikel werden automatisch übersetzt)
+// Jedes Wort: [Wort, Wortart, Englisch, Arabisch, Russisch]  (Artikel werden automatisch übersetzt)
 const SENTENCES = [
-  [['Der','ART'],['Bäcker','N','baker','fırıncı','خبّاز','пекар'],['backt','V','bakes','pişiriyor','يخبز','пече'],
-   ['frisches','A','fresh','taze','طازج','свіжий'],['Brot','N','bread','ekmek','خبز','хліб'],'.'],
-  [['Die','ART'],['Ärztin','N','doctor','doktor','طبيبة','лікарка'],['hilft','V','helps','yardım ediyor','تساعد','допомагає'],
-   ['dem','ART'],['kranken','A','sick','hasta','مريض','хворий'],['Kind','N','child','çocuk','طفل','дитина'],'.'],
-  [['Wir','PRO','we','biz','نحن','ми'],['spielen','V','play','oynuyoruz','نلعب','граємо'],['mit','PRAE','with','ile','مع','з'],
-   ['dem','ART'],['roten','A','red','kırmızı','أحمر','червоний'],['Ball','N','ball','top','كرة','м’яч'],'.'],
-  [['Die','ART'],['Lehrerin','N','teacher','öğretmen','معلّمة','вчителька'],['schreibt','V','writes','yazıyor','تكتب','пише'],
-   ['an','PRAE','on','-e / -a (tahtaya)','على','на'],['die','ART'],['Tafel','N','board','tahta','سبّورة','дошка'],'.'],
-  [['Er','PRO','he','o','هو','він'],['repariert','V','repairs','tamir ediyor','يُصلح','ремонтує'],['das','ART'],
-   ['alte','A','old','eski','قديم','старий'],['Auto','N','car','araba','سيارة','автомобіль'],'.'],
-  [['Sie','PRO','she','o','هي','вона'],['kocht','V','cooks','pişiriyor','تطبخ','варить'],['eine','ART'],
-   ['leckere','A','tasty','lezzetli','لذيذ','смачний'],['Suppe','N','soup','çorba','حساء','суп'],'.'],
-  [['Der','ART'],['Hund','N','dog','köpek','كلب','собака'],['schläft','V','sleeps','uyuyor','ينام','спить'],
-   ['unter','PRAE','under','altında','تحت','під'],['dem','ART'],['Tisch','N','table','masa','طاولة','стіл'],'.'],
-  [['Du','PRO','you','sen','أنتَ','ти'],['malst','V','paint','resim yapıyorsun','ترسم','малюєш'],['ein','ART'],
-   ['schönes','A','beautiful','güzel','جميل','гарний'],['Bild','N','picture','resim','صورة','малюнок'],'.'],
-  [['Der','ART'],['Gärtner','N','gardener','bahçıvan','بستاني','садівник'],['pflanzt','V','plants','dikiyor','يزرع','садить'],
-   ['bunte','A','colourful','rengârenk','ملوّن','барвистий'],['Blumen','N','flowers','çiçekler','أزهار','квіти'],
-   ['und','KONJ','and','ve','و','і'],['Bäume','N','trees','ağaçlar','أشجار','дерева'],'.'],
-  [['Wir','PRO','we','biz','نحن','ми'],['lernen','V','study','ders çalışıyoruz','ندرس','вчимося'],',',
-   ['weil','KONJ','because','çünkü','لأنّ','тому що'],['die','ART'],['Prüfung','N','exam','sınav','امتحان','іспит'],
-   ['schwer','A','difficult','zor','صعب','важкий'],['ist','V','is','(olmak)','يكون','є'],'.'],
-  [['Ihr','PRO','you (all)','siz','أنتم','ви'],['wartet','V','wait','bekliyorsunuz','تنتظرون','чекаєте'],
-   ['vor','PRAE','in front of','önünde','أمام','перед'],['der','ART'],['kleinen','A','small','küçük','صغير','маленький'],
-   ['Schule','N','school','okul','مدرسة','школа'],'.'],
-  [['Die','ART'],['Mechanikerin','N','mechanic','tamirci','ميكانيكية','механікиня'],['arbeitet','V','works','çalışıyor','تعمل','працює'],
-   ['in','PRAE','in','içinde (-de)','في','в'],['einer','ART'],['großen','A','big','büyük','كبير','великий'],
-   ['Werkstatt','N','workshop','atölye','ورشة','майстерня'],'.'],
-  [['Die','ART'],['Kinder','N','children','çocuklar','أطفال','діти'],['sind','V','are','(olmak)','يكونون','є'],
-   ['müde','A','tired','yorgun','متعب','втомлений'],',',['aber','KONJ','but','ama','لكن','але'],
-   ['glücklich','A','happy','mutlu','سعيد','щасливий'],'.'],
-  [['Der','ART'],['Koch','N','cook','aşçı','طبّاخ','кухар'],['schneidet','V','cuts','kesiyor','يقطّع','ріже'],['die','ART'],
-   ['Tomaten','N','tomatoes','domatesler','طماطم','помідори'],['mit','PRAE','with','ile','بـ / مع','з'],['einem','ART'],
-   ['Messer','N','knife','bıçak','سكّين','ніж'],'.'],
-  [['Ich','PRO','I','ben','أنا','я'],['trinke','V','drink','içiyorum','أشرب','п’ю'],['kaltes','A','cold','soğuk','بارد','холодний'],
-   ['Wasser','N','water','su','ماء','вода'],['nach','PRAE','after','sonra','بعد','після'],['dem','ART'],
-   ['Sport','N','sport','spor','رياضة','спорт'],'.'],
-  [['Die','ART'],['Katze','N','cat','kedi','قطة','кішка'],['springt','V','jumps','zıplıyor','تقفز','стрибає'],
-   ['auf','PRAE','onto','üstüne','على','на'],['das','ART'],['Sofa','N','sofa','kanepe','أريكة','диван'],'.'],
-  [['Er','PRO','he','o','هو','він'],['liest','V','reads','okuyor','يقرأ','читає'],['ein','ART'],
-   ['spannendes','A','exciting','heyecanlı','مشوّق','цікавий'],['Buch','N','book','kitap','كتاب','книжка'],'.'],
-  [['Die','ART'],['Verkäuferin','N','shop assistant','satıcı','بائعة','продавчиня'],['gibt','V','gives','veriyor','تعطي','дає'],
-   ['uns','PRO','us','bize','لنا','нам'],['frisches','A','fresh','taze','طازج','свіжий'],['Obst','N','fruit','meyve','فاكهة','фрукти'],'.']
+  [['Der','ART'],['Bäcker','N','baker','خبّاز','пекарь'],['backt','V','bakes','يخبز','печёт'],
+   ['frisches','A','fresh','طازج','свежий'],['Brot','N','bread','خبز','хлеб'],'.'],
+  [['Die','ART'],['Ärztin','N','doctor','طبيبة','врач'],['hilft','V','helps','تساعد','помогает'],
+   ['dem','ART'],['kranken','A','sick','مريض','больной'],['Kind','N','child','طفل','ребёнок'],'.'],
+  [['Wir','PRO','we','نحن','мы'],['spielen','V','play','نلعب','играем'],['mit','PRAE','with','مع','с'],
+   ['dem','ART'],['roten','A','red','أحمر','красный'],['Ball','N','ball','كرة','мяч'],'.'],
+  [['Die','ART'],['Lehrerin','N','teacher','معلّمة','учительница'],['schreibt','V','writes','تكتب','пишет'],
+   ['an','PRAE','on','على','на'],['die','ART'],['Tafel','N','board','سبّورة','доска'],'.'],
+  [['Er','PRO','he','هو','он'],['repariert','V','repairs','يُصلح','ремонтирует'],['das','ART'],
+   ['alte','A','old','قديم','старый'],['Auto','N','car','سيارة','машина'],'.'],
+  [['Sie','PRO','she','هي','она'],['kocht','V','cooks','تطبخ','варит'],['eine','ART'],
+   ['leckere','A','tasty','لذيذ','вкусный'],['Suppe','N','soup','حساء','суп'],'.'],
+  [['Der','ART'],['Hund','N','dog','كلب','собака'],['schläft','V','sleeps','ينام','спит'],
+   ['unter','PRAE','under','تحت','под'],['dem','ART'],['Tisch','N','table','طاولة','стол'],'.'],
+  [['Du','PRO','you','أنتَ','ты'],['malst','V','paint','ترسم','рисуешь'],['ein','ART'],
+   ['schönes','A','beautiful','جميل','красивый'],['Bild','N','picture','صورة','картина'],'.'],
+  [['Der','ART'],['Gärtner','N','gardener','بستاني','садовник'],['pflanzt','V','plants','يزرع','сажает'],
+   ['bunte','A','colourful','ملوّن','разноцветный'],['Blumen','N','flowers','أزهار','цветы'],
+   ['und','KONJ','and','و','и'],['Bäume','N','trees','أشجار','деревья'],'.'],
+  [['Wir','PRO','we','نحن','мы'],['lernen','V','study','ندرس','учимся'],',',
+   ['weil','KONJ','because','لأنّ','потому что'],['die','ART'],['Prüfung','N','exam','امتحان','экзамен'],
+   ['schwer','A','difficult','صعب','трудный'],['ist','V','is','يكون','(быть)'],'.'],
+  [['Ihr','PRO','you (all)','أنتم','вы'],['wartet','V','wait','تنتظرون','ждёте'],
+   ['vor','PRAE','in front of','أمام','перед'],['der','ART'],['kleinen','A','small','صغير','маленький'],
+   ['Schule','N','school','مدرسة','школа'],'.'],
+  [['Die','ART'],['Mechanikerin','N','mechanic','ميكانيكية','механик'],['arbeitet','V','works','تعمل','работает'],
+   ['in','PRAE','in','في','в'],['einer','ART'],['großen','A','big','كبير','большой'],
+   ['Werkstatt','N','workshop','ورشة','мастерская'],'.'],
+  [['Die','ART'],['Kinder','N','children','أطفال','дети'],['sind','V','are','يكونون','(быть)'],
+   ['müde','A','tired','متعب','усталый'],',',['aber','KONJ','but','لكن','но'],
+   ['glücklich','A','happy','سعيد','счастливый'],'.'],
+  [['Der','ART'],['Koch','N','cook','طبّاخ','повар'],['schneidet','V','cuts','يقطّع','режет'],['die','ART'],
+   ['Tomaten','N','tomatoes','طماطم','помидоры'],['mit','PRAE','with','بـ / مع','с'],['einem','ART'],
+   ['Messer','N','knife','سكّين','нож'],'.'],
+  [['Ich','PRO','I','أنا','я'],['trinke','V','drink','أشرب','пью'],['kaltes','A','cold','بارد','холодный'],
+   ['Wasser','N','water','ماء','вода'],['nach','PRAE','after','بعد','после'],['dem','ART'],
+   ['Sport','N','sport','رياضة','спорт'],'.'],
+  [['Die','ART'],['Katze','N','cat','قطة','кошка'],['springt','V','jumps','تقفز','прыгает'],
+   ['auf','PRAE','onto','على','на'],['das','ART'],['Sofa','N','sofa','أريكة','диван'],'.'],
+  [['Er','PRO','he','هو','он'],['liest','V','reads','يقرأ','читает'],['ein','ART'],
+   ['spannendes','A','exciting','مشوّق','интересный'],['Buch','N','book','كتاب','книга'],'.'],
+  [['Die','ART'],['Verkäuferin','N','shop assistant','بائعة','продавщица'],['gibt','V','gives','تعطي','даёт'],
+   ['uns','PRO','us','لنا','нам'],['frisches','A','fresh','طازج','свежий'],['Obst','N','fruit','فاكهة','фрукты'],'.']
 ];
 const DEF_ART = ['der','die','das','dem','den','des'];
 function articleTrans(word, lang){
   const def = DEF_ART.includes(word.toLowerCase());
   return {
     en: def ? 'the' : 'a / an',
-    tr: def ? '(Türkçede artikel yok)' : 'bir',
-    ar: def ? 'الـ' : '(لا يوجد في العربية)',
-    uk: '(в українській немає артиклів)'
+    ru: '(в русском языке нет артиклей)',
+    ar: def ? 'الـ' : '(لا يوجد في العربية)'
   }[lang];
 }
 
@@ -274,7 +272,7 @@ const COLOR_PRICE = 20;
 /* ================= Zustand ================= */
 const SAVE_KEY = 'wortarten_villa_v1';
 let save = { money:0, owned:{}, wall:WALLS[0], roof:ROOFS[0], lang:'en' };
-try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); if (s) save = Object.assign(save, s); } catch(e){}
+try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); if (s) save = Object.assign(save, s); if (!LANGS[save.lang]) save.lang = 'en'; } catch(e){}
 function persist(){ try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch(e){} }
 
 let level = 1, order = [], sIdx = 0, sentence = null, selected = null;
@@ -349,7 +347,7 @@ function loadSentence(){
   if (sIdx >= order.length){ order = shuffle(order); sIdx = 0; }
   const raw = SENTENCES[order[sIdx]];
   sentence = raw.map(t => typeof t === 'string' ? { punct:t } :
-    { word:t[0], type:t[1], tr:{ en:t[2], tr:t[3], ar:t[4], uk:t[5] }, tries:0, done:false });
+    { word:t[0], type:t[1], tr:{ en:t[2], ar:t[3], ru:t[4] }, tries:0, done:false });
   earnedThisSentence = 0; perfect = true; selected = null;
   $('lvlPill').textContent = 'Stufe ' + level;
   $('progPill').textContent = 'Satz ' + (sIdx + 1);
