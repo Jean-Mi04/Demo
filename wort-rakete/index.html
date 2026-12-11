@@ -179,8 +179,9 @@ function spawnGate(){
     target = nextTarget(st.target);
     st.gatesInRound = 0;
     // Wechsel-Linie, danach eine lange Pause ohne Wörter
-    st.gates.push({ divider:true, x: st.nextGateX - 60, target, passed:false });
-    st.nextGateX += st.speed * 7;
+    st.nextGateX += st.speed * 2.5;                      // leere Strecke VOR dem Wechsel
+    st.gates.push({ divider:true, x: st.nextGateX, target, passed:false });
+    st.nextGateX += st.speed * 4;                        // leere Strecke NACH dem Wechsel
   }
   st.target = target; // Ziel für neu erzeugte Wortgruppen
   const n = mode === 'basis' ? 2 + (st.gateCount > 8 ? 1 : 0) : 3;
@@ -202,6 +203,14 @@ function spawnGate(){
 let currentTarget = null; // was oben angezeigt wird
 
 function update(dt){
+  // Echte Pause beim Wortart-Wechsel (Countdown)
+  if (st.freeze > 0){
+    st.freeze -= dt; st.t += dt;
+    const secs = Math.ceil(st.freeze);
+    if (secs !== st.lastCount && secs > 0){ st.lastCount = secs; beep(440,.1,'triangle'); }
+    if (st.freeze <= 0){ beep(880,.2,'triangle'); st.vy = 0; }
+    return;
+  }
   st.t += dt;
   // Physik – sanft
   const acc = thrust ? -1500 : 1100;
@@ -223,8 +232,8 @@ function update(dt){
   for (const g of st.gates){
     g.x -= dx;
     if (g.divider){
-      if (!g.passed && g.x < px){ g.passed = true; currentTarget = g.target; st.banner = 4; st.round++;
-        beep(523,.12,'triangle'); setTimeout(()=>beep(784,.2,'triangle'),120); }
+      if (!g.passed && g.x < px){ g.passed = true; currentTarget = g.target; st.banner = 2.5; st.round++;
+        st.freeze = 4; st.lastCount = 0; thrust = false; }
       continue;
     }
     for (const it of g.items){
@@ -374,7 +383,17 @@ function drawHUD(){
   }
   if (st.combo >= 2){ ctx.font = `14px ${FONT}`; ctx.fillStyle = '#cbd5e1'; ctx.fillText(`Serie: ${st.combo}`, W - 100, 27); }
 
-  if (st.banner > 0){
+  if (st.freeze > 0){
+    ctx.save();
+    ctx.fillStyle = 'rgba(10,14,35,.55)'; ctx.fillRect(0, TOP - 8, W, H - TOP + 8);
+    ctx.fillStyle = t.color; rr(W/2 - 220, H/2 - 95, 440, 190, 22); ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 4; ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
+    ctx.font = `bold 22px ${FONT}`; ctx.fillText('Pause – neue Wortart!', W/2, H/2 - 60);
+    ctx.font = `bold 46px ${FONT}`; ctx.fillText(t.plural, W/2, H/2 - 8);
+    ctx.font = `bold 44px ${FONT}`; ctx.fillText(Math.max(1, Math.ceil(st.freeze)), W/2, H/2 + 52);
+    ctx.restore();
+  } else if (st.banner > 0){
     ctx.save(); ctx.globalAlpha = Math.min(1, st.banner*0.8);
     ctx.fillStyle = t.color; rr(W/2 - 190, H/2 - 50, 380, 100, 18); ctx.fill();
     ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.stroke();
